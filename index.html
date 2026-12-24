@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fall Line</title>
+<meta name="theme-color" content="#0f4fa3">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Fall Line">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <strong class="brand"><img src="icon.svg" alt="" width="32" height="32">Fall Line</strong>
+  <nav aria-label="Sections">
+    <button data-view="track">Track</button>
+    <button data-view="snow">Snow</button>
+    <button data-view="season">Season</button>
+  </nav>
+  <button id="units" class="quiet"></button>
+</header>
+
+<main>
+  <section id="track">
+    <div class="sky">
+      <div class="skytop">
+        <div>
+          <h1 id="dayTitle"></h1>
+          <p id="dayNote"></p>
+        </div>
+        <div class="actions" id="trackActions"></div>
+      </div>
+      <figure id="mountain"></figure>
+    </div>
+    <div class="wrap">
+      <p id="gps" class="notice" role="status" hidden></p>
+      <dl class="stats" id="dayStats"></dl>
+      <div class="split">
+        <div><h2>Runs</h2><div id="runs"></div></div>
+        <aside>
+          <h2>Where am I?</h2>
+          <p>Your exact position, to read out to ski patrol. Works without phone signal once GPS has a fix.</p>
+          <button id="locate">Show my position</button>
+          <output id="position"></output>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="snow" hidden>
+    <div class="wrap">
+      <form id="search" role="search">
+        <label for="q">Find a resort or mountain town</label>
+        <div class="row"><input id="q" type="search" autocomplete="off" placeholder="Zermatt, Vail, Niseko…"><button>Search</button></div>
+      </form>
+      <div id="places" class="chips"></div>
+      <div id="weather" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="season" hidden>
+    <div class="wrap">
+      <div class="skytop">
+        <div><h1 id="seasonTitle"></h1><p id="seasonNote"></p></div>
+        <button id="addDay">Add a day</button>
+      </div>
+      <dl class="stats" id="seasonStats"></dl>
+      <div id="goal"></div>
+      <h2>Days</h2>
+      <div id="days"></div>
+      <div class="actions foot">
+        <button id="export" class="quiet">Back up to a file</button>
+        <label class="quiet filebtn" for="import">Restore a backup<input id="import" type="file" accept="application/json"></label>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="dayDialog">
+  <form id="dayForm">
+    <h2 id="dialogTitle"></h2>
+    <p id="dialogNote"></p>
+    <label for="fPlace">Where</label><input id="fPlace" maxlength="80" required>
+    <label for="fDate">Date</label><input id="fDate" type="date" required>
+    <div id="fNumbers">
+      <div><label for="fRuns">Runs</label><input id="fRuns" type="number" min="0" max="200" step="1"></div>
+      <div><label for="fVert" id="fVertLabel"></label><input id="fVert" type="number" min="0" step="any"></div>
+    </div>
+    <label for="fNotes">Notes</label><textarea id="fNotes" rows="3" maxlength="1000"></textarea>
+    <div class="actions"><button>Save day</button><button type="button" id="dialogCancel" class="quiet"></button></div>
+  </form>
+</dialog>
+<div id="toast" role="status" hidden><span></span><button>Undo</button></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
